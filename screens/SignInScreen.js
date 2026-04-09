@@ -4,30 +4,37 @@ import { useState } from "react"
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, SafeAreaView, Image } from "react-native"
 import { Ionicons } from "@expo/vector-icons"
 import { FontAwesome } from "@expo/vector-icons"
-import { AntDesign } from "@expo/vector-icons"
-import { supabase } from '../supabaseClient'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 
 const SignInScreen = ({ navigation }) => {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
+  const [email, setEmail] = useState("admin@gmail.com")
+  const [password, setPassword] = useState("12345678")
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const HARD_CODED_EMAIL = 'admin@gmail.com'
+  const HARD_CODED_PASSWORD = '12345678'
+
   const handleLogin = async () => {
     setLoading(true)
     setError('')
+
     try {
-      const { data, error: signInError } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      })
-      if (signInError) {
-        setError(signInError.message)
-      } else {
-        await AsyncStorage.setItem('token', data.session.access_token)
+      const normalizedEmail = email.trim().toLowerCase()
+
+      if (normalizedEmail === HARD_CODED_EMAIL && password === HARD_CODED_PASSWORD) {
+        await AsyncStorage.setItem(
+          'currentUser',
+          JSON.stringify({
+            userName: 'Admin',
+            email: HARD_CODED_EMAIL,
+          })
+        )
+
         navigation.navigate('Onboarding')
+      } else {
+        setError('Sai email hoặc mật khẩu')
       }
     } catch (err) {
       setError('Có lỗi xảy ra!')
@@ -79,11 +86,11 @@ const SignInScreen = ({ navigation }) => {
             secureTextEntry={!showPassword}
           />
           <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
-            <Ionicons 
-              name={showPassword ? "eye-off" : "eye"} 
-              size={20} 
-              color="#A1A4B2" 
-              style={styles.eyeIcon} 
+            <Ionicons
+              name={showPassword ? "eye-off" : "eye"}
+              size={20}
+              color="#A1A4B2"
+              style={styles.eyeIcon}
             />
           </TouchableOpacity>
         </View>
@@ -104,7 +111,6 @@ const SignInScreen = ({ navigation }) => {
             <Text style={styles.signupText}>SIGN UP</Text>
           </TouchableOpacity>
         </View>
-
       </View>
     </SafeAreaView>
   )

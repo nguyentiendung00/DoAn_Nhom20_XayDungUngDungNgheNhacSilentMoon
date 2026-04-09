@@ -1,5 +1,7 @@
-# Dương Khải Anh
-### MSV: 22810350161
+# Nguyen Tien Dung
+
+### MSV: 18810310230
+
 ## Ket qua
 
 ![7fd816efd0dc608239cd](https://github.com/user-attachments/assets/0e69f993-4166-4112-bd36-df296b74a0c7)
